@@ -33,7 +33,11 @@ async function LinkList() {
         <li key={link.id}>
           <Card size="sm">
             <CardHeader>
-              <CardTitle className="truncate">/{link.shortCode}</CardTitle>
+              <CardTitle className="truncate">
+                <a href={`/l/${encodeURIComponent(link.shortCode)}`} className="underline underline-offset-4">
+                  /l/{link.shortCode}
+                </a>
+              </CardTitle>
               <CardDescription className="truncate">{link.destinationUrl}</CardDescription>
             </CardHeader>
             <CardContent className="flex items-center justify-between gap-2">
