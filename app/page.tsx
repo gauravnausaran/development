@@ -1,5 +1,6 @@
 import { Show, SignUpButton } from '@clerk/nextjs'
 import { ArrowRightIcon, LayoutListIcon, Link2Icon, ShieldCheckIcon, ZapIcon } from 'lucide-react'
+import Link from 'next/link'
 import { Suspense } from 'react'
 
 import { Badge } from '@/components/ui/badge'
@@ -58,6 +59,12 @@ export default function Home() {
                   <ArrowRightIcon data-icon="inline-end" />
                 </Button>
               </SignUpButton>
+            </Show>
+            <Show when="signed-in">
+              <Link href="/dashboard" className={buttonVariants({ size: 'lg' })}>
+                Go to dashboard
+                <ArrowRightIcon data-icon="inline-end" />
+              </Link>
             </Show>
           </Suspense>
           <a href="#how-it-works" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
