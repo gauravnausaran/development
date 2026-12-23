@@ -52,7 +52,7 @@ export default function Home() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Suspense>
             <Show when="signed-out">
-              <SignUpButton>
+              <SignUpButton mode="modal">
                 <Button size="lg">
                   Get started
                   <ArrowRightIcon data-icon="inline-end" />
@@ -120,7 +120,7 @@ export default function Home() {
               <CardDescription>Create your account to get started.</CardDescription>
             </CardHeader>
             <CardContent className="flex justify-center">
-              <SignUpButton>
+              <SignUpButton mode="modal">
                 <Button size="lg">Sign up</Button>
               </SignUpButton>
             </CardContent>

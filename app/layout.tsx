@@ -4,6 +4,8 @@ import { Link2Icon } from 'lucide-react'
 import { Geist, Geist_Mono } from 'next/font/google'
 import Link from 'next/link'
 import { Suspense } from 'react'
+import { ThemeProvider } from '@/components/theme-provider'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 import './globals.css'
 
@@ -28,32 +30,35 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        <ClerkProvider>
-          <header className="flex h-16 items-center justify-between gap-4 border-b px-4">
-            <Link href="/" className="flex items-center gap-2 font-semibold">
-              <Link2Icon aria-hidden className="size-5" />
-              Link Shortener
-            </Link>
-            <div className="flex items-center gap-2">
-              <Suspense>
-                <Show when="signed-out">
-                  <SignInButton>
-                    <Button variant="ghost">Sign in</Button>
-                  </SignInButton>
-                  <SignUpButton>
-                    <Button>Sign up</Button>
-                  </SignUpButton>
-                </Show>
-                <Show when="signed-in">
-                  <UserButton />
-                </Show>
-              </Suspense>
-            </div>
-          </header>
-          {children}
-        </ClerkProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <ClerkProvider>
+            <header className="flex h-16 items-center justify-between gap-4 border-b px-4">
+              <Link href="/" className="flex items-center gap-2 font-semibold">
+                <Link2Icon aria-hidden className="size-5" />
+                Link Shortener
+              </Link>
+              <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <Suspense>
+                  <Show when="signed-out">
+                    <SignInButton mode="modal">
+                      <Button variant="ghost">Sign in</Button>
+                    </SignInButton>
+                    <SignUpButton mode="modal">
+                      <Button>Sign up</Button>
+                    </SignUpButton>
+                  </Show>
+                  <Show when="signed-in">
+                    <UserButton />
+                  </Show>
+                </Suspense>
+              </div>
+            </header>
+            {children}
+          </ClerkProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
